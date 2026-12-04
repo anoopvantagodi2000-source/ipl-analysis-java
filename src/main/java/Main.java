@@ -15,5 +15,8 @@ public class Main {
 
         System.out.println("Top 10 economical bowlers in 2015");
         System.out.println(analysis.findTopEconomicalBowlerInGivenYear());
+
+        System.out.println("Number of matches which resulted into tie in entire seasons");
+        System.out.println(analysis.calculateTotalNumberOfMatchesDrawn());
     }
 }

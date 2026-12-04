@@ -9,6 +9,7 @@ A Core Java application that parses historical Indian Premier League (IPL) match
 2. **Matches Won Per Team:** Aggregates wins for each franchise across all IPL seasons.
 3. **Extra Runs Conceded (2016):** Calculates total extra runs conceded by each bowling team during the 2016 season.
 4. **Top Economical Bowlers (2015):** Computes bowler economy rates across the 2015 season and ranks the most economical bowlers.
+5. **Number of Matches Drawn**: Computes the total number of matches resulted into draw across the season.
 
 ## Tech Stack
 

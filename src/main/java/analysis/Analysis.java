@@ -3,6 +3,7 @@ package analysis;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.lang.reflect.Array;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -151,5 +152,20 @@ public class Analysis {
                 ));
 
         return top10Economical;
+    }
+    public int  calculateTotalNumberOfMatchesDrawn(){
+        int count = 0;
+        try {
+            ArrayList<ArrayList<String>> values = readCSVFile(matches);
+            for (ArrayList<String> matches : values){
+                    if (matches.get(8).equals("tie")){
+                        count += 1;
+                    }
+            }
+
+        } catch (IOException io) {
+            System.out.println(io.getMessage());
+        }
+        return count;
     }
 }
