@@ -139,19 +139,15 @@ public class Analysis {
             }
 
         }
-        Map<String, Double> top10Economical = finalResult.entrySet()
-                .stream()
-                .sorted(Map.Entry.<String, Double>comparingByValue()
-                        .thenComparing(Map.Entry::getKey))
-                .limit(10)
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        Map.Entry::getValue,
-                        (oldVal, newVal) -> oldVal,
-                        LinkedHashMap::new
-                ));
+        Map<String ,Double> top10EconomicalBowler = new LinkedHashMap<>();
+        List<Map.Entry<String,Double>> li = new ArrayList<>(finalResult.entrySet());
+        li.sort(Map.Entry.comparingByValue());
+        li = li.subList(0,10);
+        for(Map.Entry<String,Double> entry : li){
+            top10EconomicalBowler.put(entry.getKey(),entry.getValue());
+        }
 
-        return top10Economical;
+        return top10EconomicalBowler;
     }
     public int  calculateTotalNumberOfMatchesDrawn(){
         int count = 0;
