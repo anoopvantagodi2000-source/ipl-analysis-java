@@ -3,10 +3,9 @@ package analysis;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.nio.file.Path;
 import java.util.*;
-import java.util.stream.Collectors;
+
 
 public class Analysis {
     private final Path matches;
@@ -15,13 +14,17 @@ public class Analysis {
         matches = Path.of("src","main","resources","matches.csv");
         deliveries = Path.of("src","main","resources","deliveries.csv");
     }
+    public Analysis(Path matches, Path deliveries){
+        this.matches = matches;
+        this.deliveries = deliveries;
+    }
 
     public ArrayList<ArrayList<String>> readCSVFile(Path path) throws IOException{
         ArrayList<ArrayList<String>> values = new ArrayList<>();
         try(BufferedReader br = new BufferedReader(new FileReader(path.toString()))) {
             String line = br.readLine(); // header
             while((line = br.readLine()) != null){
-                String[] val = line.split(",");
+                String[] val = line.split(",",-1);
                 ArrayList<String> cols = new ArrayList<>(List.of(val));
                 values.add(cols);
             }
